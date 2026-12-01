@@ -5,6 +5,16 @@
 }
 
 /* <!------------------ top panel ----------------> */
+.flex-section {
+    display: flex; 
+    width: var(--canvas-width); 
+    justify-content: space-between;
+}
+.emoji-font {
+   font-size: 26px; 
+   padding: 0;
+}
+
 input[type="text"],
 select,
 button {
@@ -17,6 +27,8 @@ button {
 button {
     background-color: rgb(42, 111, 113);
     padding-top: 8px;
+    width: 80px;
+    
 }
 
 select {
@@ -31,13 +43,13 @@ input[type="checkbox"] {
 }
 
 input[type="text"] {
-    width: calc(var(--canvas-width) - 225px);
+    width: calc(var(--canvas-width) - 240px);
     padding: 10px;
     text-align: center;
 }
 
 input[type="range"] {
-    width: calc((var(--canvas-width) - 220px) / 2);
+    width: calc((var(--canvas-width) - 240px) / 2);
 }
 
 #helpButton {
@@ -62,6 +74,10 @@ section {
     position: relative;
     width: var(--canvas-width);
     height: var(--canvas-height);
+    border-color: lightgray;
+    border-width: 1px;
+    border-style: solid;
+    margin-bottom: 8px;
 } 
 
 #canvas,
@@ -69,7 +85,7 @@ section {
     position: absolute;
     top: 0;
     left: 0;
-    border: solid thin red;
+   
 }
 
 #canvas {
@@ -80,10 +96,6 @@ section {
 }
 
 /* <!------------------ bottom panel ----------------> */
-.bottom-panel {
-   margin-top: 8px;
-
-} 
 
 .scene-select {
     display: inline; 
@@ -98,4 +110,16 @@ section {
     vertical-align: top; 
     background-color: lightblue;
     width: 70px;
+}
+
+/*  -------------------- for help.html ------------------- */
+
+h1, h2 {
+    color:dodgerblue
+}
+p {
+    padding: 10px;
+    font-size: large;
+    background-color:aliceblue;
+    margin: 1px;
 }

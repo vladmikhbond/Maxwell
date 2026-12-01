@@ -10,12 +10,13 @@
 
 <body>
     <div class="container">
-      <h1>
-          Maxwell
-          <span id="info"> </span> 
-      </h1>
+      <h1>Maxwell</h1>
+
+      <section class="flex-section">
+        <span id="info"> </span>    
+      </section>
       <!------------------ top panel 1 ---------------->
-      <section>
+      <section class="flex-section">
         <select id="createMode" aria-label="Select" required>
             <option value="Info">Info</option>
             <option value="Charge" selected >Charge</option>
@@ -27,10 +28,10 @@
         <input id="wireParams" type="text" value="x: 250, j: 1e-5" style="display: none;">
         <input id="magnetParams" type="text" value="" style="display: none;">
 
-        <button id="runButton" title="Run | Stop">Run</button>
+        <button id="runButton" class="command emoji-font" title="Play-Pause">🕓</button>
       </section>
       <!------------------ top panel 2 ---------------->
-      <section>
+      <section class="flex-section">
         <label>
             E <input id="eRange" type="range" min="-10", max="10" step="1" value="0" title="Electric">
         </label>
@@ -41,7 +42,7 @@
           <input id="tracingCheckbox" type="checkbox" title="trace mode" checked> 
         </label>
 
-        <button id="helpButton" title="Help" class="outline">Help</button>      
+        <button id="helpButton" title="Help" class="command emoji-font">❓</button>      
       </section>
 
       <!-- ------------------canvases------------------  -->
@@ -51,13 +52,13 @@
       </div>
 
       <!-- ------------------bottom panel------------------  -->
-      <div class="bottom-panel">
+      <section class="flex-section">
           <button id="saveSceneButton" class="scene-btn" title="Save script">✔</button>
           <input id="sceneName" type="text" class="scene-name" title="Scene name" >
           <select id="sceneSelect" class="scene-select" ></select>
 
           <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
-      </div>
+      </section>
  
   </div>
   
