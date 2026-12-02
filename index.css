@@ -9,7 +9,9 @@
     display: flex; 
     width: var(--canvas-width); 
     justify-content: space-between;
+    margin-bottom: 6px;
 }
+
 .emoji-font {
    font-size: 26px; 
    padding: 0;
@@ -24,18 +26,11 @@ button {
     height: var(--element-height);
 }
 
+select,
 button {
     background-color: rgb(42, 111, 113);
     padding-top: 8px;
-    width: 80px;
-    
-}
-
-select {
-    background-color: rgb(42, 111, 113);
-    padding: 4px;
-    width: 140px;
-    color: white;
+    width: 80px; 
 }
 
 input[type="checkbox"] {
@@ -52,6 +47,13 @@ input[type="range"] {
     width: calc((var(--canvas-width) - 240px) / 2);
 }
 
+
+select {
+    width: 140px;
+    color: white;
+    padding-top: 4px;    
+}
+
 #helpButton {
     background-color: lightblue
 }
@@ -61,13 +63,6 @@ input[type="range"] {
     font-size: large;
 }
 
-label {
-    display: inline;
-}
-
-section {
-    margin-bottom: 6px;
-}
 /* <!------------------ canvases ----------------> */
 
 .canvas-frame {
@@ -85,7 +80,6 @@ section {
     position: absolute;
     top: 0;
     left: 0;
-   
 }
 
 #canvas {
