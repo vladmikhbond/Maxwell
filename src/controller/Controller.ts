@@ -246,44 +246,12 @@ export default class Controller
 
     addDataHandlers() 
     {
-        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect"); 
-        const sceneName = <HTMLInputElement>document.getElementById("sceneName"); 
+        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
+        const sceneName = <HTMLInputElement>document.getElementById("sceneName");
         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
         const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
 
-        fillSavedSelectOptions();
-
-        // Put a script to the local store
-        //
-        saveSceneButton.addEventListener("click", () => {
-            let key = sceneName.value;
-            const val = this.getCurrentModelAsJson()   ////
-            localStorage.setItem(key, val);
-            fillSavedSelectOptions();
-        });
-
-        // Get a script from the local store
-        // 
-        sceneSelect.addEventListener("change", () => {
-            let key = sceneSelect.selectedOptions[0].value
-            this.restoreSpace(key, localStorage);
-            sceneSelect.selectedIndex = -1;
-        });     
- 
-        // Remove a script from the local store
-        //
-        removeSceneButton.addEventListener("click", () => {
-            let key = sceneName.value;
-            const val = localStorage.getItem(key);
-            if (val) {
-                localStorage.removeItem(key);
-                fillSavedSelectOptions();
-            }
-        });
-
-        // ---------------------- helper functions -----------------------
-
-        function fillSavedSelectOptions() {
+        function fillSavedSelect() {
             const keys = Object.keys(localStorage);
             keys.sort();
             sceneSelect.innerHTML = "";
@@ -296,7 +264,49 @@ export default class Controller
             });
         }
 
+        // Зберегти сцену в базі даних
+        //
+        saveSceneButton.addEventListener("click", () => {
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
+        });
+        
+        // Завантажити сцену з бази даних
+        // 
+        sceneSelect.addEventListener("click",   () => {
+            let key = sceneSelect.selectedOptions[0].value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                this.setCurrentModelWithJson(val);
+            } else {
+                alert("No script");
+            }
+        });     
+ 
+        // Видалити сцену з бази даних
+        //
+        removeSceneButton.addEventListener("click", () => {
+            let key = sceneName.value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                localStorage.removeItem(key);
+                fillSavedSelect();
+                // Show the first scene
+                if (sceneSelect.options.length > 0) {
+                    sceneSelect.dispatchEvent(new Event("change"));
+                }
+            }
+
+        });
+
+        fillSavedSelect();
+        this.view.draw();
+
     }
+ 
 
     //#region step-stop-run
     

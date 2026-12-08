@@ -6,12 +6,10 @@ import View from "./view/View.js";
 
 
 const space = new Space();
-
 const view = new View(space);
-new Controller(space, view);
+export const controller = new Controller(space, view);
+export const KEY_PREFIX = "carno2d.";
 view.draw();
-
-
 
 
 
