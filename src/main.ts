@@ -8,7 +8,7 @@ import View from "./view/View.js";
 const space = new Space();
 const view = new View(space);
 export const controller = new Controller(space, view);
-export const KEY_PREFIX = "carno2d.";
+export const KEY_PREFIX = "maxwell.";
 view.draw();
 
 
