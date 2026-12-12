@@ -21,6 +21,11 @@ export default class Space
     selectedWire: Wire | null = null;
 
     constructor() { }
+
+    clear() {
+        this.charges = []
+        this.wires = []
+    }
    
     step() {
         for (let ch of this.charges) {

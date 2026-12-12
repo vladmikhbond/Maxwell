@@ -38,7 +38,7 @@ export default class Controller
         this.infoHandler = new InfoHandler(this);
 
         //
-        this.addEventHandlers();
+        this.addHandlers();
         this.addDataHandlers();
 
         // імітація натискання клавіши Enter в полі infoParams
@@ -120,7 +120,7 @@ export default class Controller
 
     //#endregion CreateMode
 
-    addEventHandlers() 
+    addHandlers() 
     {
         // Info params change 
         document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
@@ -206,6 +206,7 @@ export default class Controller
             this.view.draw();
         });
 
+        // Run-Stop button
         document.getElementById("runButton")?.addEventListener("click", e => {
             const KEY = "run";
 
@@ -223,6 +224,13 @@ export default class Controller
                 }
             }
         }); 
+
+        // Clear Space
+        document.getElementById("clearButton")!.addEventListener("click", () => 
+        {
+            this.space.clear();
+            this.view.draw();
+        });
 
         document.getElementById("helpButton")!.addEventListener("click", () => {
             window.open("help.html", "_blank")?.focus();
