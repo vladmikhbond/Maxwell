@@ -15,8 +15,6 @@ enum CreateMode {
     Wire,
 }
 
-
-
 export default class Controller 
 {
 
@@ -228,6 +226,7 @@ export default class Controller
         // Clear Space
         document.getElementById("clearButton")!.addEventListener("click", () => 
         {
+            this.stop();
             this.space.clear();
             this.view.draw();
         });
